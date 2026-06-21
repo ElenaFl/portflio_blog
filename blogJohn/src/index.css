@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  
+  --bg: #FBFBFA;      /* мягкий молочный шелк вместо стерильного белого */
+  --text: #222222;    /* бархатный матовый графит для основного текста */
+  --text-h: #1A1A1A;  /* мягкий глубокий уголь для всех заголовков */
+  --border: #EBEAE7;  /* мягкая линия границ */
+  --code-bg: #F5F4EE;
+  
+  /* цвет кнопки подписки */
+  --accent: #00A8CC;  
+  --accent-bg: rgba(0, 168, 204, 0.06);     /* полупрозрачная подсветка */
+  --accent-border: rgba(0, 168, 204, 0.3); /* рамки фокуса */
+  --social-bg: rgba(245, 244, 238, 0.5);
+  
+  /* тени для эффекта парения элементов */
+  --shadow:
+    rgba(0, 0, 0, 0.04) 0 10px 25px -3px, rgba(0, 0, 0, 0.01) 0 4px 10px -2px;
+
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --heading: system-ui, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+html {
+  /* резервирует место под полосу прокрутки, предотвращая прыжки разметки влево-вправо */
+  scrollbar-gutter: stable;
+}
+
+/* заголовки, мягкий угольный цвет */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-h);
+  letter-spacing: -0.02em;
+}
+
+/* =========================================================
+          СИСТЕМНЫЕ НАСТРОЙКИ ВИДЕО
+   ========================================================= */
+video::-webkit-media-controls-picture-in-picture-button {
+  display: none !important;
+}
+
+video {
+  pointer-events: none;
+}
+
+/* =========================================================
+                        АНИМАЦИИ
+   ========================================================= */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in-out forwards;
+}
+
+/* выплывание формы из левого края */
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-right {
+  animation: slideRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* покачивание конвертика */
+@keyframes bounceHorizontal {
+  0%, 100% { transform: translateX(0) rotate(90deg); }
+  50% { transform: translateX(4px) rotate(90deg); }
+}
+
+.animate-bounce-horizontal {
+  animation: bounceHorizontal 2.2s ease-in-out infinite;
+}
+
+/* абзацы внутри статьи, отступ в 24 пикселя */
+.custom-article-text {
+  text-indent: 24px;
+}
+
+
+
+
